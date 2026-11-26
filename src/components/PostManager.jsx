@@ -1,58 +1,57 @@
-import { useState, useEffect } from "react";
-import axios from "axios";
-import PostForm from "./PostForm";
+import { useState, useEffect } from 'react'
+import axios from 'axios'
+import PostForm from './PostForm'
 
-function fetchPosts() {
-  const [posts, setPosts] = useState([]);
-  const [selectedPost, setSelectedPost] = useState(null);
-  const [isEditing, setIsEditing] = useState(false);
+function PostManager() {
+  const [posts, setPosts] = useState([])
+  const [selectedPost, setSelectedPost] = useState(null)
+  const [isEditing, setIsEditing] = useState(false)
 
   useEffect(() => {
-    fetchPosts();
-  }, []);
-
-  const fetchPosts = async () => {
-    try {
-      const response = await axios.get(
-        "https://jsonplaceholder.typicode.com/posts"
-      );
-      setPosts(response.data.slice(0, 5)); // Limitando a 5 posts para o exemplo
-    } catch (error) {
-      console.error("Erro ao buscar postagens:", error);
+    const fetchPosts = async () => {
+      try {
+        const response = await axios.get('https://jsonplaceholder.typicode.com/posts')
+        setPosts(response.data.slice(0, 5)) // limitando a 5 posts para o exemplo
+      } catch (error) {
+        console.error('Erro ao buscar postagens:', error)
+      }
     }
-  };
+
+    fetchPosts()
+  }, [])
 
   const handleSuccess = (post, operation) => {
-    if (operation === "add") {
-      //Os três pontos indica que vc não deseja criar uma nova posição na lista1 e inserir o array da lista2, 
-      //mas por pegar todos os dados da lista1 e empilhar na lista2
-      setPosts((currentPosts) => [post, ...currentPosts]);
-    } else if (operation === "update") {
-      setPosts((currentPosts) => currentPosts.map((p) => (p.id === post.id ? post : p))
-      );
-    } else if (operation === "delete") {
-      setPosts((currentPosts) => currentPosts.filter((p) => p.id !== post.id));
-      setSelectedPost(null); // Reset o post selecionado
-      setIsEditing(false); // Sai do modo de edição
+    if (operation === 'add') {
+      setPosts((currentPosts) => [post, ...currentPosts])
+    } else if (operation === 'update') {
+      setPosts((currentPosts) => currentPosts.map((p) => (p.id === post.id ? post : p)))
+      setSelectedPost(null)
+      setIsEditing(false)
+    } else if (operation === 'delete') {
+      setPosts((currentPosts) => currentPosts.filter((p) => p.id !== post.id))
+      setSelectedPost(null)
+      setIsEditing(false)
     }
-  };
+  }
 
   const handleEdit = (post) => {
-    setSelectedPost(post);
-    setIsEditing(true);
-  };
+    setSelectedPost(post)
+    setIsEditing(true)
+  }
 
   const handleCancelEdit = () => {
-    setIsEditing(false);
-    setSelectedPost(null);
-  };
+    setIsEditing(false)
+    setSelectedPost(null)
+  }
 
   return (
     <div>
       <h1>Gerenciador de Postagens</h1>
       <PostForm
+        key={isEditing ? selectedPost.id : 'new'}
         post={isEditing ? selectedPost : null}
-        onSuccess={handleSuccess} />
+        onSuccess={handleSuccess}
+      />
       {isEditing && <button onClick={handleCancelEdit}>Cancelar Edição</button>}
       <h2>Postagens</h2>
       {posts.map((post) => (
@@ -63,7 +62,7 @@ function fetchPosts() {
         </div>
       ))}
     </div>
-  );
+  )
 }
 
-export default PostManager;
+export default PostManager

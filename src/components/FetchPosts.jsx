@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
 
 const FetchPosts = () => {
-    const [post, setPosts] = useState({});
+    const [post, setPosts] = useState([]);
     const [error, setError] = useState("");
 
     useEffect(() => {
@@ -32,7 +32,7 @@ const FetchPosts = () => {
         ) : (
             post.map((post) => (
                 <div key={post.id}>
-                <h2 key={post.title}></h2>
+                <h2>{post.title}</h2>
                 <p>{post.body}</p>
                 </div>
             )) 

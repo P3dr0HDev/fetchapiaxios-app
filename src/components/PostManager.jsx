@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import axios from "axios";
 import PostForm from "./PostForm";
 
-const PostsManager = () => {
+function fetchPosts() {
   const [posts, setPosts] = useState([]);
   const [selectedPost, setSelectedPost] = useState(null);
   const [isEditing, setIsEditing] = useState(false);
@@ -28,8 +28,7 @@ const PostsManager = () => {
       //mas por pegar todos os dados da lista1 e empilhar na lista2
       setPosts((currentPosts) => [post, ...currentPosts]);
     } else if (operation === "update") {
-      setPosts((currentPosts) =>
-        currentPosts.map((p) => (p.id === post.id ? post : p))
+      setPosts((currentPosts) => currentPosts.map((p) => (p.id === post.id ? post : p))
       );
     } else if (operation === "delete") {
       setPosts((currentPosts) => currentPosts.filter((p) => p.id !== post.id));
@@ -53,8 +52,7 @@ const PostsManager = () => {
       <h1>Gerenciador de Postagens</h1>
       <PostForm
         post={isEditing ? selectedPost : null}
-        onSuccess={handleSuccess}
-      />
+        onSuccess={handleSuccess} />
       {isEditing && <button onClick={handleCancelEdit}>Cancelar Edição</button>}
       <h2>Postagens</h2>
       {posts.map((post) => (
@@ -66,6 +64,6 @@ const PostsManager = () => {
       ))}
     </div>
   );
-};
+}
 
-export default PostsManager;
+export default PostManager;
